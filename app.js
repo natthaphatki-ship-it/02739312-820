@@ -53,11 +53,35 @@ const searchInput = document.querySelector("#search");
 
 function applyFilters() {
   const keyword = searchInput.value.trim().toLowerCase();
-  const result = equipments.filter((item) =>
-    item.name.toLowerCase().includes(keyword),
-  );
+  const selected = categorySelect.value;
+  const result = equipments.filter((item) => {
+    const matchName = item.name.toLowerCase().includes(keyword);
+    const matchCategory = selected === "" || item.category === selected;
+    return matchName && matchCategory;
+  });
   render(result);
+  updateSummary(result);
 }
+const categorySelect = document.querySelector("#category");
+const summary = document.querySelector("#summary");
+
+const categories = [...new Set(equipments.map((item) => item.category))];
+categories.forEach((name) => {
+  const option = document.createElement("option");
+  option.value = name;
+  option.textContent = name;
+  categorySelect.append(option);
+});
+
+function updateSummary(list) {
+  const available = list.reduce(
+    (count, item) => (item.status === "available" ? count + 1 : count),
+    0,
+  );
+  summary.textContent = `ว่าง ${available} / ทั้งหมด ${list.length}`;
+}
+
+categorySelect.addEventListener("change", applyFilters);
 
 searchInput.addEventListener("input", applyFilters);
 

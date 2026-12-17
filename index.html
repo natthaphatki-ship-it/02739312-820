@@ -6,7 +6,7 @@
     <title>ระบบยืมคืนอุปกรณ์</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-  <>
+  <body>
     <header class="site-header">
       <a href="index.html" class="logo">ยืมคืนอุปกรณ์</a>
       <nav class="nav">
@@ -20,10 +20,15 @@
       <h1>อุปกรณ์ทั้งหมด</h1>
       <p>เลือกอุปกรณ์ที่ต้องการยืม สถานะสีเขียวคือยืมได้</p>
 
-    <div class="toolbar">
-<input id="search" type="search" placeholder="ค้นหาชื่ออุปกรณ์...">
-    </div>
-      <section id="card-grid" class="card-grid"></section>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="ค้นหาชื่ออุปกรณ์..." />
+        <select id="category">
+          <option value="">ทุกหมวด</option>
+        </select>
+        <span id="summary" class="summary"></span>
+      </div>
+
+      <div id="card-grid" class="card-grid"></div>
     </main>
 
     <footer class="site-footer"></footer>
