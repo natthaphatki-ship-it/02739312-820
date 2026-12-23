@@ -1,4 +1,5 @@
 import type { Equipment, EquipmentStatus } from "./models.js";
+import { EquipmentService as ImportedEquipmentService } from "./equipment-service.js";
 
 // ---------- Service: ดึงข้อมูลอุปกรณ์ ----------
 class EquipmentService {
@@ -18,7 +19,7 @@ class EquipmentService {
 }
 
 // ---------- ข้อมูลและ element ----------
-const service = new EquipmentService("data/equipment.json");
+const service = new ImportedEquipmentService("data/equipment.json");
 let equipments: Equipment[] = [];
 
 const grid = document.querySelector("#card-grid") as HTMLElement;
@@ -36,15 +37,13 @@ function showMessage(text: string, isError = false): void {
 
 async function loadEquipments(): Promise<boolean> {
   showMessage("กํา ลังโหลด...");
-  try {
-    equipments = await service.getAll();
-
-    return true;
-  } catch (error) {
-    const text = error instanceof Error ? error.message : String(error);
-    showMessage(text, true);
+  const result = await service.getAll();
+  if (result.error !== null || result.data === null) {
+    showMessage(result.error ?? "ไม่พบข้อมูล", true);
     return false;
   }
+  equipments = result.data;
+  return true;
 }
 
 // ---------- สร้างการ์ด ----------

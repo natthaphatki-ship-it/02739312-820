@@ -1,3 +1,4 @@
+import { EquipmentService as ImportedEquipmentService } from "./equipment-service.js";
 // ---------- Service: ดึงข้อมูลอุปกรณ์ ----------
 class EquipmentService {
     url;
@@ -13,7 +14,7 @@ class EquipmentService {
     }
 }
 // ---------- ข้อมูลและ element ----------
-const service = new EquipmentService("data/equipment.json");
+const service = new ImportedEquipmentService("data/equipment.json");
 let equipments = [];
 const grid = document.querySelector("#card-grid");
 const searchInput = document.querySelector("#search");
@@ -29,7 +30,10 @@ function showMessage(text, isError = false) {
 async function loadEquipments() {
     showMessage("กํา ลังโหลด...");
     try {
-        equipments = await service.getAll();
+        const result = await service.getAll();
+        if (result.error)
+            throw new Error(result.error);
+        equipments = result.data ?? [];
         return true;
     }
     catch (error) {
@@ -125,4 +129,3 @@ async function start() {
     applyFilters();
 }
 start();
-export {};
