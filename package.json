@@ -1,0 +1,22 @@
+{
+  "name": "week-01",
+  "version": "1.0.0",
+  "description": "Angular.js and SpringBoot",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/natthaphatki-ship-it/820-ip-equpment-web.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/natthaphatki-ship-it/820-ip-equpment-web/issues"
+  },
+  "homepage": "https://github.com/natthaphatki-ship-it/820-ip-equpment-web#readme",
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
