@@ -1,6 +1,5 @@
 .nav {
   display: flex;
+  align-items: center;
   gap: 16px;
-  stretch: right;
-  align-items: right;
 }
