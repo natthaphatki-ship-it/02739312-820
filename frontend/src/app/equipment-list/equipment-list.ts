@@ -1,15 +1,18 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, OnInit, computed, effect, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { Equipment } from '../models/equipment';
 import { EquipmentCard } from '../equipment-card/equipment-card';
-import { DatePipe } from '@angular/common';
+
+const CART_KEY = 'borrow-cart';
 
 @Component({
   imports: [EquipmentCard, DatePipe],
   selector: 'app-equipment-list',
   styleUrl: './equipment-list.css',
+
   templateUrl: './equipment-list.html',
 })
-export class EquipmentList {
+export class EquipmentList implements OnInit {
   title = 'อุปกรณ์ทั้งหมด';
 
   equipments: Equipment[] = [
@@ -26,6 +29,19 @@ export class EquipmentList {
   cart = signal<Equipment[]>([]);
   cartCount = computed(() => this.cart().length);
   today = new Date();
+
+  constructor() {
+    effect(() => {
+      localStorage.setItem(CART_KEY, JSON.stringify(this.cart()));
+    });
+  }
+
+  ngOnInit(): void {
+    const saved = localStorage.getItem(CART_KEY);
+    if (saved !== null) {
+      this.cart.set(JSON.parse(saved));
+    }
+  }
 
   get filtered(): Equipment[] {
     const text = this.keyword.trim().toLowerCase();
