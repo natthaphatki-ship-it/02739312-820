@@ -10,7 +10,15 @@
   } @else {
     <span class="status borrowed">ถูกยืม</span>
   }
-  <button class="btn" [disabled]="item().status === 'borrowed'" (click)="add.emit(item())">
-    เพิ่มในรายการยืม
+  <button
+    class="btn"
+    [disabled]="item().status === 'borrowed' || inCart()"
+    (click)="add.emit(item())"
+  >
+    @if (inCart()) {
+      อยู่ในรายการแล้ว
+    } @else {
+      เพิ่มในรายการยืม
+    }
   </button>
 </article>
