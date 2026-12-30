@@ -6,3 +6,13 @@
   background: #9aa5b1;
   cursor: not-allowed;
 }
+.code {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: #888;
+  letter-spacing: 1px;
+}
+.cart .date {
+  margin: -8px 0 8px;
+  color: #666;
+}
